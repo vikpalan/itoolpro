@@ -14,6 +14,7 @@ export const blogSlugMap: Record<string, string> = {
   "7-key-elements-for-a-high-converting-mortgage-website": "high-converting-mortgage-website",
   "mobile-optimization-ensuring-your-mortgage-website-is-responsive": "mobile-friendly-mortgage-website",
   "the-importance-of-user-friendly-design-in-mortgage-websites": "user-friendly-mortgage-website-design",
+  "is-ai-recommending-you-as-a-mortgage-broker-find-out-now": "ai-recommending-mortgage-broker",
 };
 
 // The /ai/ai-mortgage-tools/ section is being removed. Specific pages with a

@@ -47,7 +47,7 @@ export default async function PostPage({ params }: P) {
     <article className="max-w-3xl">
       <p className="text-sm text-[var(--muted)]">{p.publishedAt}</p>
       <h1 className="mt-1 text-4xl font-semibold">{p.title}</h1>
-      {p.body.map((t, i) => <p key={i} className="mt-5">{t}</p>)}
+      <div className="post-body mt-8" dangerouslySetInnerHTML={{ __html: p.html }} />
       {ld.map((d, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={jsonLd(d)} />)}
     </article>
   );

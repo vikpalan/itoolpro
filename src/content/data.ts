@@ -100,14 +100,16 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
+import postsData from "./posts.json";
+
 export type Post = {
   slug: string;
   title: string;
   description: string;
   publishedAt: string;
   updatedAt?: string;
-  body: string[];
+  html: string;
 };
 
-// Posts are migrated from WordPress into Sanity. Until then this stays empty.
-export const posts: Post[] = [];
+// Posts migrated from the old WordPress blog. Used until/unless Sanity has posts.
+export const posts: Post[] = postsData as Post[];
