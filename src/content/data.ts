@@ -357,6 +357,7 @@ export const caseStudies: CaseStudy[] = [
 ];
 
 import postsData from "./posts.json";
+import articlesData from "./articles.json";
 
 export type Post = {
   slug: string;
@@ -368,4 +369,4 @@ export type Post = {
 };
 
 // Posts migrated from the old WordPress blog. Used until/unless Sanity has posts.
-export const posts: Post[] = postsData as Post[];
+export const posts: Post[] = [...(articlesData as Post[]), ...(postsData as Post[])];
