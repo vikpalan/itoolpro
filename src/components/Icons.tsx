@@ -1,0 +1,33 @@
+import type { Service, CaseStudy } from "@/content/data";
+
+const p = { fill: "none", stroke: "var(--ac)", strokeWidth: 2 } as const;
+export function ServiceIcon({ k, size = 30 }: { k: Service["icon"]; size?: number }) {
+  const s = { width: size, height: size, viewBox: "0 0 30 30", "aria-hidden": true as const, ...p };
+  switch (k) {
+    case "agent": return <svg {...s}><circle cx="6" cy="15" r="3.5"/><circle cx="24" cy="6" r="3.5"/><circle cx="24" cy="24" r="3.5"/><path className="dm" d="M9.5 15L20.5 7M9.5 15L20.5 23"/></svg>;
+    case "app": return <svg {...s}><rect x="3" y="4" width="18" height="12" rx="4"/><rect x="9" y="16" width="18" height="10" rx="4"/><circle className="pl" cx="9" cy="10" r="1.6" fill="var(--ac)"/></svg>;
+    case "enterprise": return <svg {...s}><rect x="3" y="5" width="24" height="5" rx="2"/><rect x="3" y="13" width="17" height="5" rx="2"/><rect x="3" y="21" width="21" height="5" rx="2"/></svg>;
+    case "mobile": return <svg {...s}><rect x="9" y="2" width="12" height="26" rx="3"/><path d="M13 6h4"/><circle cx="15" cy="23.5" r="1.3" fill="var(--ac)"/></svg>;
+    case "security": return <svg {...s}><path d="M15 2L5 6v8c0 6 4 10 10 14 6-4 10-8 10-14V6z"/><path d="M11 14l3 3 5-6"/></svg>;
+    default: return <svg {...s}><rect x="2" y="4" width="26" height="22" rx="3"/><path d="M2 11h26"/><rect className="pl" x="6" y="15" width="10" height="3" rx="1.5" fill="var(--ac)"/></svg>;
+  }
+}
+export const Chevron = () => <svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>;
+export const Check = () => <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="var(--ac)" strokeWidth="2" style={{ flex: "0 0 22px", marginTop: 3 }} aria-hidden="true"><circle cx="11" cy="11" r="9.5"/><path d="M7 11.5l3 3 5-6"/></svg>;
+export const Logo = ({ size = 30, stroke = "#0B1220" }: { size?: number; stroke?: string }) => (
+  <svg width={size} height={size} viewBox="0 0 26 26" fill="none" stroke={stroke} strokeWidth="2.2" aria-hidden="true"><path d="M2 9V2h7M17 2h7v7M24 17v7h-7M9 24H2v-7"/><circle cx="13" cy="13" r="2.4" fill="var(--ac)" stroke="none"/></svg>
+);
+
+export function Art({ k, size = 130 }: { k: CaseStudy["art"]; size?: number }) {
+  const A = "var(--ac)";
+  switch (k) {
+    case "ppi": return <svg width={size} height={size} viewBox="0 0 180 180" aria-hidden="true"><g fill="#1B2A4A"><rect x="10" y="10" width="48" height="48" rx="8"/><rect x="66" y="10" width="48" height="48" rx="8"/><rect x="122" y="10" width="48" height="48" rx="8"/><rect x="10" y="66" width="48" height="48" rx="8"/><rect x="122" y="66" width="48" height="48" rx="8"/><rect x="10" y="122" width="48" height="48" rx="8"/><rect x="66" y="122" width="48" height="48" rx="8"/></g><rect className="pl" x="66" y="66" width="48" height="48" rx="8" fill={A}/><rect x="122" y="122" width="48" height="48" rx="8" fill="#fff"/></svg>;
+    case "mortgedge": return <svg width={size*1.15} height={size} viewBox="0 0 150 130" aria-hidden="true"><g fill="#1B2A4A"><rect x="10" y="70" width="26" height="50" rx="4"/><rect x="48" y="45" width="26" height="75" rx="4"/><rect x="86" y="25" width="26" height="95" rx="4"/></g><rect x="10" y="70" width="26" height="50" rx="4" fill={A}/><rect x="48" y="45" width="26" height="75" rx="4" fill={A} opacity=".75"/><rect x="86" y="25" width="26" height="95" rx="4" fill="#fff"/><circle className="pl" cx="128" cy="22" r="7" fill={A}/><path d="M128 8v-4M128 40v-4M114 22h-4M146 22h-4" stroke={A} strokeWidth="2" strokeLinecap="round"/></svg>;
+    case "lotus": return <svg className="sp" width={size} height={size} viewBox="0 0 190 190" aria-hidden="true"><g transform="translate(95 95)" fill="none" stroke={A} strokeWidth="2"><ellipse rx="14" ry="62"/><ellipse rx="14" ry="62" transform="rotate(45)"/><ellipse rx="14" ry="62" transform="rotate(90)"/><ellipse rx="14" ry="62" transform="rotate(135)"/></g><circle cx="95" cy="95" r="8" fill="#fff"/></svg>;
+    case "ratesheet": return <svg width={size*1.3} height={size} viewBox="0 0 170 130" aria-hidden="true"><g fill="#1B2A4A"><rect x="5" y="10" width="160" height="22" rx="4"/><rect x="5" y="40" width="160" height="22" rx="4"/><rect x="5" y="100" width="160" height="22" rx="4"/></g><rect className="pl" x="5" y="70" width="160" height="22" rx="4" fill={A}/><g fill="#fff"><rect x="14" y="17" width="60" height="8" rx="4" opacity=".6"/><rect x="130" y="17" width="26" height="8" rx="4"/><rect x="14" y="47" width="48" height="8" rx="4" opacity=".6"/><rect x="130" y="47" width="26" height="8" rx="4"/><rect x="14" y="77" width="70" height="8" rx="4"/><rect x="130" y="77" width="26" height="8" rx="4"/><rect x="14" y="107" width="54" height="8" rx="4" opacity=".6"/><rect x="130" y="107" width="26" height="8" rx="4"/></g></svg>;
+    case "plangenius": return <svg width={size*1.3} height={size*.85} viewBox="0 0 220 140" fill="none" strokeWidth="3" strokeLinecap="round" aria-hidden="true"><path className="dm" d="M10 100 C50 100 50 40 90 40 S130 100 170 100 S200 60 210 60" stroke={A}/><path d="M10 120 C50 120 50 70 90 70 S130 120 170 120 S200 90 210 90" stroke="#3A4A68"/><path d="M10 80 C50 80 50 20 90 20 S130 80 170 80 S200 40 210 40" stroke="#fff" opacity=".5"/></svg>;
+    case "airbnb": return <svg width={size*1.08} height={size} viewBox="0 0 140 130" fill="none" strokeLinejoin="round" aria-hidden="true"><path d="M12 62L70 14l58 48" stroke="#fff" strokeWidth="3" strokeLinecap="round"/><path d="M26 54v62h88V54" stroke="#3A4A68" strokeWidth="3"/><rect x="58" y="76" width="24" height="40" rx="3" fill={A}/><circle className="pl" cx="76" cy="97" r="2.5" fill="#0A1224"/><path d="M100 40V24h12v26" stroke="#3A4A68" strokeWidth="3"/></svg>;
+    case "roofup": return <svg width={size*1.3} height={size} viewBox="0 0 170 130" fill="none" strokeLinejoin="round" aria-hidden="true"><path d="M8 110h154" stroke="#3A4A68" strokeWidth="3"/><path d="M18 110V80l24-18 24 18v30" stroke="#3A4A68" strokeWidth="3"/><path d="M96 110V70l30-24 30 24v40" stroke="#fff" strokeWidth="3"/><g className="pl"><path d="M64 26c0-9 7-16 16-16s16 7 16 16c0 12-16 28-16 28S64 38 64 26z" fill={A}/><circle cx="80" cy="26" r="5" fill="#0A1224"/></g></svg>;
+    default: return <svg width={size} height={size} viewBox="0 0 130 130" fill="none" aria-hidden="true"><rect x="22" y="10" width="86" height="110" rx="6" fill="#1B2A4A" stroke="#3A4A68" strokeWidth="2"/><rect x="22" y="10" width="14" height="110" rx="3" fill={A}/><g fill="#fff"><rect x="48" y="32" width="46" height="8" rx="4"/><rect x="48" y="50" width="34" height="6" rx="3" opacity=".6"/></g><path className="pl" d="M90 120V84l8 7 8-7v36" fill={A}/></svg>;
+  }
+}

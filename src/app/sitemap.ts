@@ -1,14 +1,19 @@
 import type { MetadataRoute } from "next";
 import { getServices, getCaseStudies, getPosts } from "@/lib/content";
-import { SITE } from "@/lib/site";
+import { abs } from "@/lib/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [s, c, b] = await Promise.all([getServices(), getCaseStudies(), getPosts()]);
-  const u = (p: string) => `${SITE.url}${p}`;
+  const latest = b.map((p) => p.updatedAt || p.publishedAt).sort().pop();
   return [
-    { url: u("/") }, { url: u("/services") }, { url: u("/case-studies") }, { url: u("/blog") },
-    ...s.map((x) => ({ url: u(`/services/${x.slug}`) })),
-    ...c.map((x) => ({ url: u(`/case-studies/${x.slug}`) })),
-    ...b.map((x) => ({ url: u(`/blog/${x.slug}`), lastModified: x.updatedAt || x.publishedAt })),
+    { url: abs("/"), changeFrequency: "weekly", priority: 1 },
+    { url: abs("/services"), changeFrequency: "monthly", priority: 0.9 },
+    ...s.map((x) => ({ url: abs(`/services/${x.slug}`), changeFrequency: "monthly" as const, priority: 0.9 })),
+    { url: abs("/case-studies"), changeFrequency: "monthly", priority: 0.8 },
+    ...c.map((x) => ({ url: abs(`/case-studies/${x.slug}`), lastModified: x.publishedAt, changeFrequency: "yearly" as const, priority: 0.7 })),
+    { url: abs("/blog"), lastModified: latest, changeFrequency: "weekly", priority: 0.8 },
+    ...b.map((x) => ({ url: abs(`/blog/${x.slug}`), lastModified: x.updatedAt || x.publishedAt, changeFrequency: "monthly" as const, priority: 0.6 })),
+    { url: abs("/about"), changeFrequency: "yearly", priority: 0.5 },
+    { url: abs("/contact"), changeFrequency: "yearly", priority: 0.5 },
   ];
 }

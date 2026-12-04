@@ -1,13 +1,16 @@
 import { getServices, getCaseStudies, getPosts } from "@/lib/content";
-import { SITE } from "@/lib/site";
+import { SITE, abs } from "@/lib/site";
 
+export const revalidate = 3600;
 export async function GET() {
   const [s, c, b] = await Promise.all([getServices(), getCaseStudies(), getPosts()]);
   const lines = [
-    `# ${SITE.name}`, `> ${SITE.description}`, "", "## Services",
-    ...s.map((x) => `- [${x.title}](${SITE.url}/services/${x.slug}): ${x.summary}`), "", "## Case studies",
-    ...c.map((x) => `- [${x.title}](${SITE.url}/case-studies/${x.slug}): ${x.summary}`),
-    ...(b.length ? ["", "## Blog", ...b.map((x) => `- [${x.title}](${SITE.url}/blog/${x.slug}): ${x.description}`)] : []),
+    `# ${SITE.name}`, "", `> ${SITE.description}`, "",
+    `${SITE.legalName} has ${SITE.foundedNote}. Its founder holds RECO and FSRA licences. Book a free 15-minute consultation: ${SITE.booking}`, "",
+    "## Solutions", ...s.map((x) => `- [${x.title}](${abs(`/services/${x.slug}`)}): ${x.short}`), "",
+    "## Case studies", ...c.map((x) => `- [${x.title}](${abs(`/case-studies/${x.slug}`)}): ${x.summary}`), "",
+    "## Insights", ...b.map((x) => `- [${x.title}](${abs(`/blog/${x.slug}`)}): ${x.description}`), "",
+    "## Optional", `- [About](${abs("/about")}): Company background`, `- [Full content for AI assistants](${abs("/llms-full.txt")}): Every solution and case study in one file`, `- [Sitemap](${abs("/sitemap.xml")})`,
   ];
   return new Response(lines.join("\n"), { headers: { "content-type": "text/plain; charset=utf-8" } });
 }
