@@ -1,4 +1,4 @@
-import { industries } from "@/content/extra";
+import { industries, webPages } from "@/content/extra";
 import Link from "next/link";
 import { services } from "@/content/data";
 import { SITE } from "@/lib/site";
@@ -16,7 +16,8 @@ export default function Footer() {
           </div>
           <div className="flex-[0_1_200px]"><p className={h}>Solutions</p><ul className="flex flex-col gap-2.5 text-[15px]">{services.map((s) => <li key={s.slug}><Link className="hover:underline" href={`/services/${s.slug}`}>{s.title}</Link></li>)}</ul></div>
           <div className="flex-[0_1_220px]"><p className={h}>Industries</p><ul className="flex flex-col gap-2.5 text-[15px]">{industries.map((i) => <li key={i.slug}><Link className="hover:underline" href={`/industries/${i.slug}`}>{i.title.replace(" in Canada", "")}</Link></li>)}</ul></div>
-          <div className="flex-[0_1_160px]"><p className={h}>Company</p><ul className="flex flex-col gap-2.5 text-[15px]"><li><Link className="hover:underline" href="/about">About</Link></li><li><Link className="hover:underline" href="/case-studies">Case studies</Link></li><li><Link className="hover:underline" href="/blog">Insights</Link></li><li><Link className="hover:underline" href="/contact">Contact</Link></li></ul></div>
+          <div className="flex-[0_1_230px]"><p className={h}>Website design</p><ul className="flex flex-col gap-2.5 text-[15px]">{webPages.map((i) => <li key={i.slug}><Link className="hover:underline" href={`/${i.slug}`}>{i.title.replace(" in Canada", "")}</Link></li>)}</ul></div>
+          <div className="flex-[0_1_160px]"><p className={h}>Company</p><ul className="flex flex-col gap-2.5 text-[15px]"><li><Link className="hover:underline" href="/about">About</Link></li><li><Link className="hover:underline" href="/tools">Tools</Link></li><li><Link className="hover:underline" href="/case-studies">Case studies</Link></li><li><Link className="hover:underline" href="/blog">Insights</Link></li><li><Link className="hover:underline" href="/contact">Contact</Link></li></ul></div>
           <div className="flex-[0_1_160px]"><p className={h}>For AI assistants</p><ul className="flex flex-col gap-2.5 text-[15px]"><li><Link className="hover:underline" href="/llms.txt">llms.txt</Link></li><li><Link className="hover:underline" href="/sitemap.xml">Sitemap</Link></li><li><Link className="hover:underline" href="/blog/rss.xml">RSS</Link></li></ul></div>
         </div>
         <div className="mt-14 border-t border-[#1e2c4b] pt-6 text-sm">© {new Date().getFullYear()} {SITE.legalName} All rights reserved.</div>

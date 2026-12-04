@@ -54,3 +54,54 @@ export function FlowDiagram() {
     </svg>
   );
 }
+
+const STAGE = [
+  ["Enquiry received", "From the website form"],
+  ["Client record checked", "Matched against your CRM"],
+  ["Reply drafted", "Two call times proposed"],
+  ["Waiting for approval", "A person reviews before it is sent"],
+];
+
+export function HeroStage() {
+  return (
+    <div className="relative mx-auto w-full max-w-[560px] pb-[68px] pt-10" aria-label="Illustration of an AI agent handling an enquiry with human approval">
+      <div className="hs-float absolute -right-2 top-0 z-10 flex items-center gap-2.5 rounded-lg border border-[#2c3e66] bg-[#101d3a]/95 px-4 py-3 shadow-[0_18px_50px_rgb(0_0_0/.4)] backdrop-blur" style={{ animationDelay: "0s" }}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7fe0a4" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z" /><path d="M8.5 12.5l2.5 2.5 4.5-5" /></svg>
+        <span className="text-sm font-semibold text-[#e6ecf8]">Security reviewed</span>
+      </div>
+
+      <div className="relative overflow-hidden rounded-xl border border-[#26365a] bg-[#0f1a33]/90 shadow-[0_50px_120px_rgb(0_0_0/.5)] backdrop-blur">
+        <div className="flex items-center justify-between border-b border-[#22304f] bg-[#12203f] px-5 py-3.5">
+          <div className="flex items-center gap-2.5">
+            <span className="flex size-7 items-center justify-center rounded-md bg-ac/20"><i className="block size-2.5 rounded-sm bg-ac" /></span>
+            <span className="text-[14.5px] font-semibold text-[#e6ecf8]">Enquiry agent</span>
+          </div>
+          <span className="flex items-center gap-[7px] font-mono text-xs text-[#7fe0a4]"><i className="pl block size-[7px] rounded-full bg-[#34d27a]" />live</span>
+        </div>
+        <ol className="relative px-6 pb-[84px] pt-6">
+          <span className="absolute bottom-[58px] left-[37px] top-[46px] w-px bg-gradient-to-b from-ac via-[#2c3e66] to-transparent" aria-hidden />
+          {STAGE.map(([t, d], i) => (
+            <li key={t} className="hs-step relative flex gap-4 py-3" style={{ ["--i" as string]: i }}>
+              <span className={`relative z-10 mt-0.5 flex size-[26px] flex-none items-center justify-center rounded-full border text-[12px] font-bold ${i === 3 ? "border-ac bg-ac text-white" : "border-[#34d27a]/60 bg-[#0f2a22] text-[#7fe0a4]"}`}>
+                {i === 3 ? <i className="pl block size-2 rounded-full bg-white" /> : "✓"}
+              </span>
+              <div>
+                <div className="text-[16px] font-semibold leading-tight text-[#eef2fb]">{t}</div>
+                <div className="mt-0.5 text-[14px] text-[#8e9dbb]">{d}</div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div className="hs-float absolute -left-3 bottom-0 z-10 w-[280px] rounded-lg border border-[#2c3e66] bg-[#101d3a]/95 p-4 shadow-[0_18px_50px_rgb(0_0_0/.4)] backdrop-blur" style={{ animationDelay: "1.4s" }}>
+        <div className="text-[12px] font-semibold uppercase tracking-wider text-[#8fb0ff]">Needs your approval</div>
+        <div className="mt-1 text-sm text-[#d6deef]">Draft reply ready to send</div>
+        <div className="mt-3 flex gap-2">
+          <span className="rounded bg-ac px-3.5 py-1.5 text-[13px] font-semibold text-white">Approve</span>
+          <span className="rounded border border-[#3a4a68] px-3.5 py-1.5 text-[13px] font-semibold text-[#c9d4ea]">Edit</span>
+        </div>
+      </div>
+    </div>
+  );
+}

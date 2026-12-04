@@ -4,7 +4,7 @@ import { getServices, getCaseStudies, getPosts } from "@/lib/content";
 import { SITE, jsonLd } from "@/lib/site";
 import { faqLd, pageMeta } from "@/lib/seo";
 import { Art, ServiceIcon } from "@/components/Icons";
-import { AgentConsole, Orbit } from "@/components/HeroVisuals";
+import { HeroStage, Orbit } from "@/components/HeroVisuals";
 import { Cta, Faqs, Hero } from "@/components/Bits";
 
 export const revalidate = 3600;
@@ -34,17 +34,24 @@ export default async function Home() {
   return (
     <>
       <Hero>
-        <section className="flex flex-wrap items-center gap-14 py-24">
-          <div className="min-w-0 flex-[1_1_520px]">
-            <p className="eyebrow mb-5 flex items-center gap-2.5 text-[#8fb0ff]"><span className="inline-block h-0.5 w-7 bg-ac" />AI and enterprise engineering</p>
-            <h1 className="text-[clamp(42px,5.4vw,76px)] font-semibold leading-[1.02] tracking-[-0.04em]">AI agents and enterprise software, engineered to run your business.</h1>
-            <p className="mt-7 max-w-[560px] text-xl leading-relaxed text-[#b7c2d6]">We design, build and secure custom AI applications, agentic systems and enterprise platforms, backed by 20 years of delivery.</p>
+        <section className="grid items-center gap-x-12 gap-y-14 py-[88px] lg:grid-cols-[1.3fr_1fr] lg:py-[104px]">
+          <div className="min-w-0">
+            <p className="eyebrow mb-6 flex items-center gap-2.5 text-[#8fb0ff]"><span className="inline-block h-0.5 w-7 bg-ac" />AI agents · Custom software · Cybersecurity</p>
+            <h1 className="text-[clamp(38px,3.9vw,60px)] font-semibold leading-[1.06] tracking-[-0.042em]">
+              AI agents and enterprise software, <span className="grad-text">engineered to run your business.</span>
+            </h1>
+            <p className="mt-7 max-w-[600px] text-[19px] leading-relaxed text-[#b7c2d6]">We design, build and secure custom AI applications, agentic systems and enterprise platforms for mortgage, real estate and enterprise teams across Canada.</p>
             <div className="mt-9 flex flex-wrap gap-3.5">
               <a href={SITE.booking} className="btn bg-ac px-7 py-4 text-white">Book a consultation</a>
               <Link href="/case-studies" className="btn border border-[#3a4a68] px-7 py-[15px]">View case studies</Link>
             </div>
+            <dl className="mt-12 grid max-w-[640px] grid-cols-3 gap-x-8 gap-y-5 border-t border-[#22304f] pt-7">
+              <div><dt className="text-[34px] font-semibold leading-none tracking-tight">20+</dt><dd className="mt-1.5 text-sm text-[#8e9dbb]">years in the Canadian mortgage industry</dd></div>
+              <div><dt className="text-[34px] font-semibold leading-none tracking-tight">{cases.length}</dt><dd className="mt-1.5 text-sm text-[#8e9dbb]">platforms and tools in production</dd></div>
+              <div><dt className="text-[34px] font-semibold leading-none tracking-tight">6</dt><dd className="mt-1.5 text-sm text-[#8e9dbb]">solution areas, one team</dd></div>
+            </dl>
           </div>
-          <div className="min-w-0 flex-[1_1_500px]"><AgentConsole /></div>
+          <div className="min-w-0"><HeroStage /></div>
         </section>
       </Hero>
 
