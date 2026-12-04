@@ -34,4 +34,18 @@ export const caseStudy = defineType({
   ],
 });
 
-export const schemaTypes = [service, caseStudy];
+export const post = defineType({
+  name: "post",
+  title: "Blog post",
+  type: "document",
+  fields: [
+    defineField({ name: "title", type: "string", validation: (r) => r.required() }),
+    defineField({ name: "slug", type: "slug", options: { source: "title" }, validation: (r) => r.required() }),
+    defineField({ name: "description", type: "text", rows: 3, validation: (r) => r.required().max(170) }),
+    defineField({ name: "publishedAt", type: "date", validation: (r) => r.required() }),
+    defineField({ name: "updatedAt", type: "date" }),
+    defineField({ name: "body", type: "array", of: [{ type: "block" }] }),
+  ],
+});
+
+export const schemaTypes = [service, caseStudy, post];

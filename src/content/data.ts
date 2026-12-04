@@ -99,3 +99,15 @@ export const caseStudies: CaseStudy[] = [
     services: ["Website Design", "SEO Content", "Software & Applications"],
   },
 ];
+
+export type Post = {
+  slug: string;
+  title: string;
+  description: string;
+  publishedAt: string;
+  updatedAt?: string;
+  body: string[];
+};
+
+// Posts are migrated from WordPress into Sanity. Until then this stays empty.
+export const posts: Post[] = [];

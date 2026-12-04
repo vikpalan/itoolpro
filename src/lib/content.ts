@@ -1,5 +1,5 @@
 import { createClient } from "next-sanity";
-import { services as fallbackServices, caseStudies as fallbackCases, type Service, type CaseStudy } from "@/content/data";
+import { services as fallbackServices, caseStudies as fallbackCases, posts as fallbackPosts, type Service, type CaseStudy, type Post } from "@/content/data";
 
 const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
 const client = projectId
@@ -27,4 +27,13 @@ export async function getCaseStudies(): Promise<CaseStudy[]> {
     `*[_type=="caseStudy"]|order(client asc){client,title,"slug":slug.current,summary,challenge,solution,services}`,
   );
   return rows.length ? rows : fallbackCases;
+}
+
+export async function getPosts(): Promise<Post[]> {
+  if (!client) return fallbackPosts;
+  const rows = await client.fetch<(Omit<Post, "body"> & { body?: unknown[] })[]>(
+    `*[_type=="post"]|order(publishedAt desc){title,"slug":slug.current,description,publishedAt,updatedAt,body}`,
+  );
+  if (!rows.length) return fallbackPosts;
+  return rows.map((r) => ({ ...r, body: blocksToText(r.body) }));
 }

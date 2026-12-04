@@ -34,6 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div className="flex gap-6 text-sm">
               <Link href="/services">Services</Link>
               <Link href="/case-studies">Case studies</Link>
+              <Link href="/blog">Blog</Link>
               <a href={SITE.booking} className="font-medium underline underline-offset-4">Book 15 min</a>
             </div>
           </nav>
