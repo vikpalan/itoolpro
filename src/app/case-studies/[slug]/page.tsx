@@ -3,8 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCaseStudies, getServices } from "@/lib/content";
 import { ORG_ID, SITE, jsonLd, abs } from "@/lib/site";
-import { pageMeta } from "@/lib/seo";
-import { Crumbs, Cta, Hero } from "@/components/Bits";
+import { pageMeta, faqLd } from "@/lib/seo";
+import { Crumbs, Cta, Hero, Faqs } from "@/components/Bits";
+import { webPages, industries } from "@/content/extra";
 import { Art, Check } from "@/components/Icons";
 
 export const revalidate = 3600;
@@ -26,12 +27,23 @@ export default async function CaseStudyPage({ params }: P) {
   if (!c) notFound();
   const more = all.filter((x) => x.slug !== slug).slice(0, 3);
   const url = abs(`/case-studies/${slug}`);
-  const ld = {
+  const faqs = [
+    { q: `What did iToolPro build for ${c.client}?`, a: `${c.summary} ${c.solution}` },
+    { q: `What problem was the project solving?`, a: c.challenge },
+    { q: `What was delivered?`, a: `${c.delivered.join("; ")}.` },
+    { q: `Which iToolPro services were used?`, a: `${c.services.join(", ")}.` },
+    ...(c.url ? [{ q: `Where can I see the result?`, a: `The live site is ${c.url}` }] : []),
+    { q: "Can iToolPro build something similar for my business?", a: "Yes. Book a free 15-minute consultation and we will talk through your goals, the systems you use and what a first version would involve." },
+  ];
+  const ld = [{
     "@context": "https://schema.org", "@type": "Article", "@id": `${url}#article`, headline: c.title, description: c.summary, url, mainEntityOfPage: url,
     datePublished: c.publishedAt, dateModified: c.publishedAt, inLanguage: "en-CA", articleSection: "Case study",
     author: { "@id": ORG_ID }, publisher: { "@id": ORG_ID }, image: `${url}/opengraph-image`,
     about: { "@type": "Organization", name: c.client, ...(c.url ? { url: c.url } : {}) },
-  };
+  }, faqLd(faqs)];
+  const cat = c.category.toLowerCase();
+  const relatedWeb = webPages.filter((w) => /mortgage/.test(cat) ? /mortgage/.test(w.slug) : /real estate|rental|property/.test(cat) ? /real-estate/.test(w.slug) : /insur/.test(cat) ? /insurance/.test(w.slug) : w.slug === "corporate-websites").slice(0, 2);
+  const relatedInd = industries.filter((i) => /mortgage|insur|financ/.test(cat) ? i.slug !== "real-estate-technology" : /real estate|rental|property/.test(cat) ? i.slug === "real-estate-technology" : false).slice(0, 2);
   const block = (label: string, children: React.ReactNode) => (
     <div className="flex flex-wrap gap-x-14 gap-y-5 border-t border-line py-11">
       <div className="w-[220px] flex-none"><p className="eyebrow text-ac">{label}</p></div>
@@ -66,6 +78,14 @@ export default async function CaseStudyPage({ params }: P) {
           {block("Services used", <div className="flex flex-wrap gap-3">{services.slice(0, 6).filter((s) => c.services.some((x) => s.title.toLowerCase().includes(x.toLowerCase().split(" ")[0]))).map((s) => <Link key={s.slug} href={`/services/${s.slug}`} className="cd rounded-lg border border-line px-[22px] py-4 font-semibold">{s.title} →</Link>)}{c.url && <a href={c.url} rel="noopener" className="cd rounded-lg border border-line px-[22px] py-4 font-semibold">Visit {c.client} ↗</a>}</div>)}
         </div>
       </section>
+      <section className="border-t border-line bg-white">
+        <div className="wrap flex flex-wrap gap-16 py-[88px]">
+          <div className="min-w-0 flex-[1_1_300px]"><p className="eyebrow mb-3.5 text-ac">FAQ</p><h2 className="h2">About this project.</h2>
+            {(relatedWeb.length > 0 || relatedInd.length > 0) && <div className="mt-8"><p className="eyebrow mb-3 !text-xs text-faint">Related</p><ul className="space-y-2 text-[16px]">{relatedWeb.map((w) => <li key={w.slug}><Link className="text-ac hover:underline" href={`/${w.slug}`}>{w.title}</Link></li>)}{relatedInd.map((i) => <li key={i.slug}><Link className="text-ac hover:underline" href={`/industries/${i.slug}`}>{i.title}</Link></li>)}</ul></div>}
+          </div>
+          <div className="min-w-0 flex-[2_1_560px]"><Faqs faqs={faqs} /></div>
+        </div>
+      </section>
       <section className="border-t border-line bg-soft">
         <div className="wrap py-[88px]">
           <p className="eyebrow mb-7 text-ac">More case studies</p>
@@ -77,7 +97,7 @@ export default async function CaseStudyPage({ params }: P) {
         </div>
       </section>
       <Cta />
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(ld)} />
+      {ld.map((d, n) => <script key={n} type="application/ld+json" dangerouslySetInnerHTML={jsonLd(d)} />)}
     </>
   );
 }
