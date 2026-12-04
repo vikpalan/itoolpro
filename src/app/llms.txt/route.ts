@@ -1,3 +1,4 @@
+import { industries } from "@/content/extra";
 import { getServices, getCaseStudies, getPosts } from "@/lib/content";
 import { SITE, abs } from "@/lib/site";
 
@@ -7,6 +8,7 @@ export async function GET() {
   const lines = [
     `# ${SITE.name}`, "", `> ${SITE.description}`, "",
     `${SITE.legalName} has ${SITE.foundedNote}. Its founder holds RECO and FSRA licences. Book a free 15-minute consultation: ${SITE.booking}`, "",
+    "## Industries", ...industries.map((x) => `- [${x.title}](${abs(`/industries/${x.slug}`)}): ${x.summary}`), "",
     "## Solutions", ...s.map((x) => `- [${x.title}](${abs(`/services/${x.slug}`)}): ${x.short}`), "",
     "## Case studies", ...c.map((x) => `- [${x.title}](${abs(`/case-studies/${x.slug}`)}): ${x.summary}`), "",
     "## Insights", ...b.map((x) => `- [${x.title}](${abs(`/blog/${x.slug}`)}): ${x.description}`), "",

@@ -1,3 +1,4 @@
+import { industries } from "@/content/extra";
 import { getServices, getCaseStudies } from "@/lib/content";
 import { SITE, abs } from "@/lib/site";
 

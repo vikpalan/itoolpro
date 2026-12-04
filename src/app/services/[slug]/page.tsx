@@ -7,6 +7,7 @@ import { faqLd, pageMeta } from "@/lib/seo";
 import { Crumbs, Cta, Faqs, Hero } from "@/components/Bits";
 import { Check, ServiceIcon } from "@/components/Icons";
 import { FlowDiagram } from "@/components/HeroVisuals";
+import { serviceExtras } from "@/content/extra";
 
 export const revalidate = 3600;
 export async function generateStaticParams() {
@@ -33,6 +34,8 @@ export default async function ServicePage({ params }: P) {
   const [all, cases] = await Promise.all([getServices(), getCaseStudies()]);
   const s = all.find((x) => x.slug === slug);
   if (!s) notFound();
+  const extra = serviceExtras[slug];
+  const allFaqs = [...s.faqs, ...(extra?.faqs ?? [])];
   const related = s.related.map((r) => all.find((x) => x.slug === r)).filter(Boolean) as typeof all;
   const url = abs(`/services/${slug}`);
   const ld: object[] = [
@@ -43,8 +46,8 @@ export default async function ServicePage({ params }: P) {
     },
     { "@context": "https://schema.org", "@type": "WebPage", "@id": `${url}#webpage`, url, name: s.title, description: s.summary, isPartOf: { "@id": `${SITE.url}/#website` }, about: { "@id": `${url}#service` }, inLanguage: "en-CA" },
   ];
-  if (s.faqs.length) ld.push(faqLd(s.faqs));
-  const nav = [["o", "Overview"], ["b", "What we build"], ["h", "How it works"], ["u", "Use cases"], ["f", "FAQ"]];
+  if (allFaqs.length) ld.push(faqLd(allFaqs));
+  const nav = [["o", "Overview"], ["b", "What we build"], ["h", "How it works"], ["u", "Use cases"], ["d", "In depth"], ["f", "FAQ"]];
   return (
     <>
       <Crumbs items={[{ name: "Home", path: "/" }, { name: "Solutions", path: "/services" }, { name: s.title, path: `/services/${slug}` }]} />
@@ -128,14 +131,31 @@ export default async function ServicePage({ params }: P) {
         </div>
       </section>
 
-      {s.faqs.length > 0 && (
+      {extra && (
+        <section id="d" className="scroll-mt-14 bg-white">
+          <div className="wrap py-[104px]">
+            <p className="eyebrow mb-3.5 text-ac">In depth</p>
+            <h2 className="h2 max-w-[760px]">{s.title}: what to know before you start.</h2>
+            <div className="mt-12 grid gap-x-16 gap-y-12 md:grid-cols-2">
+              {extra.sections.map((x) => (
+                <article key={x.h} className={x === extra.sections[0] ? "md:col-span-2 max-w-[820px]" : ""}>
+                  <h3 className="text-[26px] font-semibold leading-tight tracking-[-0.02em]">{x.h}</h3>
+                  {x.p.map((t) => <p key={t} className="mt-4 text-[17px] leading-relaxed text-muted">{t}</p>)}
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {allFaqs.length > 0 && (
         <section id="f" className="scroll-mt-14 bg-white">
           <div className="wrap flex flex-wrap gap-16 py-[104px]">
             <div className="min-w-0 flex-[1_1_300px]">
               <p className="eyebrow mb-3.5 text-ac">FAQ</p><h2 className="h2">Common questions.</h2>
               <p className="mt-5 max-w-[340px] text-[17px] text-muted">Can't find your answer? <a href={SITE.booking} className="font-semibold text-ac hover:underline">Talk to us</a>.</p>
             </div>
-            <div className="min-w-0 flex-[2_1_560px]"><Faqs faqs={s.faqs} /></div>
+            <div className="min-w-0 flex-[2_1_560px]"><Faqs faqs={allFaqs} /></div>
           </div>
         </section>
       )}
