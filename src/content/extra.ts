@@ -1,6 +1,6 @@
 import type { Faq } from "./data";
 
-export type Section = { h: string; p: string[] };
+export type Section = { h: string; p: string[]; list?: string[]; after?: string[] };
 export type Extra = { sections: Section[]; faqs: Faq[] };
 
 // Extra long-form content for each service page. Written to answer the questions

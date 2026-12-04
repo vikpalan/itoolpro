@@ -1,16 +1,20 @@
 import Link from "next/link";
 import { getServices, getCaseStudies } from "@/lib/content";
 import type { Industry } from "@/content/extra";
+import { more } from "@/content/more";
 import { SITE, ORG_ID, jsonLd, abs } from "@/lib/site";
 import { faqLd } from "@/lib/seo";
 import { Crumbs, Cta, Faqs, Hero } from "@/components/Bits";
 
 export default async function Landing({ data, path, eyebrow }: { data: Industry; path: string; eyebrow: string }) {
   const [services, cases] = await Promise.all([getServices(), getCaseStudies()]);
+  const extra = more[data.slug];
+  const allSections = [...data.sections, ...(extra?.sections ?? [])];
+  const allFaqs = [...data.faqs, ...(extra?.faqs ?? [])];
   const url = abs(path);
   const ld = [
     { "@context": "https://schema.org", "@type": "WebPage", "@id": `${url}#webpage`, url, name: data.title, description: data.summary, isPartOf: { "@id": `${SITE.url}/#website` }, about: { "@id": ORG_ID }, inLanguage: "en-CA" },
-    faqLd(data.faqs),
+    faqLd(allFaqs),
   ];
   const svc = data.services.map((sl) => services.find((s) => s.slug === sl)).filter(Boolean) as typeof services;
   return (
@@ -30,13 +34,24 @@ export default async function Landing({ data, path, eyebrow }: { data: Industry;
       <section className="bg-white">
         <div className="wrap py-[96px]">
           <p className="max-w-[820px] border-l-4 border-ac bg-[#eef3ff] px-6 py-5 text-[18px] font-medium leading-relaxed text-[#1b2638]" data-speakable>{data.answer}</p>
-          <div className="mt-14 grid gap-x-16 gap-y-12 md:grid-cols-2">
-            {data.sections.map((x) => (
-              <article key={x.h}>
-                <h2 className="text-[26px] font-semibold leading-tight tracking-[-0.02em]">{x.h}</h2>
-                {x.p.map((t) => <p key={t} className="mt-4 text-[17px] leading-relaxed text-muted">{t}</p>)}
-              </article>
-            ))}
+          <div className="mt-14 flex flex-wrap gap-14">
+            <nav aria-label="On this page" className="min-w-0 flex-[0_1_270px] self-start lg:sticky lg:top-6">
+              <p className="eyebrow mb-4 !text-xs text-faint">On this page</p>
+              <ol className="space-y-2.5 text-[15px]">
+                {allSections.map((x, i) => <li key={x.h}><a className="text-muted hover:text-ac hover:underline" href={`#s${i + 1}`}>{x.h}</a></li>)}
+                <li><a className="text-muted hover:text-ac hover:underline" href="#faq">Frequently asked questions</a></li>
+              </ol>
+            </nav>
+            <div className="min-w-0 max-w-[780px] flex-[1_1_520px]">
+              {allSections.map((x, i) => (
+                <article key={x.h} id={`s${i + 1}`} className={`scroll-mt-6 ${i ? "mt-14" : ""}`}>
+                  <h2 className="text-[28px] font-semibold leading-tight tracking-[-0.02em]">{x.h}</h2>
+                  {x.p.map((t) => <p key={t} className="mt-4 text-[17px] leading-relaxed text-muted">{t}</p>)}
+                  {x.list && <ul className="mt-4 list-disc space-y-2 pl-6 text-[17px] leading-relaxed text-muted">{x.list.map((li) => <li key={li}>{li}</li>)}</ul>}
+                  {x.after?.map((t) => <p key={t} className="mt-4 text-[17px] leading-relaxed text-muted">{t}</p>)}
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -57,10 +72,10 @@ export default async function Landing({ data, path, eyebrow }: { data: Industry;
           {data.cases.length > 0 && <p className="mt-10 text-[15px] text-muted">Work in this area: {data.cases.map((cs, n) => { const c = cases.find((x) => x.slug === cs); return c ? <span key={cs}>{n ? ", " : ""}<Link className="font-semibold text-ac hover:underline" href={`/case-studies/${cs}`}>{c.client.replace(" Mortgage Insurance Company", "").replace(" and Mortgages Corp.", "")}</Link></span> : null; })}.</p>}
         </div>
       </section>
-      <section className="bg-white">
+      <section id="faq" className="scroll-mt-6 bg-white">
         <div className="wrap flex flex-wrap gap-16 py-[96px]">
           <div className="min-w-0 flex-[1_1_300px]"><p className="eyebrow mb-3.5 text-ac">FAQ</p><h2 className="h2">Common questions.</h2></div>
-          <div className="min-w-0 flex-[2_1_560px]"><Faqs faqs={data.faqs} /></div>
+          <div className="min-w-0 flex-[2_1_560px]"><Faqs faqs={allFaqs} /></div>
         </div>
       </section>
       <Cta />
