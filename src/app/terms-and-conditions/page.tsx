@@ -1,0 +1,30 @@
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
+import Legal, { type LegalSection } from "@/components/Legal";
+
+export const metadata: Metadata = pageMeta({
+  title: "Terms and conditions",
+  description: "The terms that apply when you use itoolpro.com, including use of the website, tools and calculators, intellectual property, disclaimers and governing law.",
+  path: "/terms-and-conditions",
+  image: "/opengraph-image",
+});
+
+const sections: LegalSection[] = [
+  { h: "Acceptance of these terms", body: ["These terms and conditions apply to your use of the website itoolpro.com and any pages, content, tools and calculators made available on it (together, the \"Website\"), which is operated by iToolPro Inc. (\"iToolPro\", \"we\", \"us\"). By using the Website you agree to these terms and to our privacy policy. If you do not agree, please do not use the Website."] },
+  { h: "About the Website and our services", body: ["The Website describes the services iToolPro offers, including AI agents and automation, custom AI applications, enterprise software, mobile app development, cybersecurity and website design. Information on the Website is general and is not an offer or a binding quotation.", "Our services are provided only under a separate written agreement, proposal or statement of work signed or accepted by both parties. If there is a conflict between these terms and that agreement, the agreement applies to the services it covers."] },
+  { h: "Permitted use", body: ["You agree to use the Website lawfully and not to:", ["interfere with or disrupt the Website or its security;", "attempt to gain unauthorised access to the Website, our systems or other users' data;", "scrape, copy or republish substantial parts of the Website, except as search engines and AI assistants are permitted to by our robots.txt;", "introduce malicious code, or use the Website to send unsolicited messages;", "use the Website in a way that infringes anyone's rights."]] },
+  { h: "Intellectual property", body: ["The Website and its content, including text, design, graphics, code, logos and the iToolPro name, are owned by iToolPro or its licensors and are protected by copyright, trademark and other laws. You may view and share links to the Website and may quote short extracts with attribution and a link back. Any other use requires our prior written permission.", "Client names, logos and case-study descriptions on the Website belong to their respective owners and are shown to describe work we have done. Their appearance does not imply endorsement."] },
+  { h: "Tools, calculators and AI-generated content", body: ["Calculators, tools and AI-assisted features that appear on the Website or on websites we build are provided for general information and illustration only. Results are estimates, may not reflect current rates, rules or your personal circumstances, and are not financial, mortgage, legal, tax or other professional advice or an offer or approval of any product.", "AI-generated outputs can be incomplete or wrong. You should verify important information and consult a qualified professional before relying on it.", "Where we license a tool to you, its use is governed by a separate licence agreement."] },
+  { h: "Third-party websites and services", body: ["The Website links to third-party websites and uses third-party services, such as our scheduling tool. We do not control them and are not responsible for their content, availability or practices. Your use of them is at your own risk and subject to their own terms."] },
+  { h: "No warranties", body: ["The Website is provided \"as is\" and \"as available\". To the fullest extent permitted by law, we make no warranties, express or implied, about the Website, including that it will be accurate, complete, uninterrupted, secure or free of errors or harmful components. We make no promise about search rankings, traffic, leads or business results."] },
+  { h: "Limitation of liability", body: ["To the fullest extent permitted by law, iToolPro and its directors, employees and contractors are not liable for any indirect, incidental, special, consequential or punitive damages, or for loss of profits, revenue, data or goodwill, arising from your use of or inability to use the Website, even if we have been advised of the possibility of such damages. Nothing in these terms excludes liability that cannot be excluded under applicable law."] },
+  { h: "Indemnity", body: ["You agree to indemnify and hold harmless iToolPro from claims, losses and expenses, including reasonable legal fees, arising from your breach of these terms or your misuse of the Website."] },
+  { h: "Changes to the Website and these terms", body: ["We may change, suspend or remove any part of the Website at any time. We may also update these terms. The \"Last updated\" date shows when they last changed, and continued use of the Website after a change means you accept the updated terms."] },
+  { h: "Governing law", body: ["These terms are governed by the laws of the Province of Ontario and the federal laws of Canada applicable there. The courts of Ontario have exclusive jurisdiction over any dispute arising from these terms or your use of the Website, except where the law gives you the right to bring a claim elsewhere."] },
+  { h: "General", body: ["If any part of these terms is found to be unenforceable, the rest remains in effect. Our failure to enforce a provision is not a waiver. These terms, together with our privacy policy, are the entire agreement between you and iToolPro about your use of the Website."] },
+  { h: "Contact us", body: ["For questions about these terms, use the contact page of this website or book a call with us through the booking link."] },
+];
+
+export default function Page() {
+  return <Legal title="Terms and conditions" path="/terms-and-conditions" updated="2026-12-04" intro="Please read these terms carefully. They set out the rules for using itoolpro.com and explain what you can and cannot rely on from the information, tools and calculators on it." sections={sections} />;
+}

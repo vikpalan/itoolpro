@@ -20,7 +20,7 @@ export default function Footer() {
           <div className="flex-[0_1_160px]"><p className={h}>Company</p><ul className="flex flex-col gap-2.5 text-[15px]"><li><Link className="hover:underline" href="/about">About</Link></li><li><Link className="hover:underline" href="/tools">Tools</Link></li><li><Link className="hover:underline" href="/case-studies">Case studies</Link></li><li><Link className="hover:underline" href="/blog">Insights</Link></li><li><Link className="hover:underline" href="/contact">Contact</Link></li></ul></div>
           <div className="flex-[0_1_160px]"><p className={h}>For AI assistants</p><ul className="flex flex-col gap-2.5 text-[15px]"><li><Link className="hover:underline" href="/llms.txt">llms.txt</Link></li><li><Link className="hover:underline" href="/sitemap.xml">Sitemap</Link></li><li><Link className="hover:underline" href="/blog/rss.xml">RSS</Link></li></ul></div>
         </div>
-        <div className="mt-14 border-t border-[#1e2c4b] pt-6 text-sm">© {new Date().getFullYear()} {SITE.legalName} All rights reserved.</div>
+        <div className="mt-14 flex flex-wrap items-center justify-between gap-3 border-t border-[#1e2c4b] pt-6 text-sm"><span>© {new Date().getFullYear()} {SITE.legalName} All rights reserved.</span><span className="flex gap-6"><Link className="hover:underline" href="/privacy-policy">Privacy policy</Link><Link className="hover:underline" href="/terms-and-conditions">Terms and conditions</Link></span></div>
       </div>
     </footer>
   );
