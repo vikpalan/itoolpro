@@ -24,6 +24,7 @@ export const orgNode = {
   url: SITE.url,
   description: SITE.description,
   logo: abs("/icon.svg"),
+  sameAs: [SITE.linkedin],
   areaServed: { "@type": "Country", name: "Canada" },
   knowsAbout: ["AI agents", "Custom AI applications", "Enterprise software", "Mobile app development", "Cybersecurity", "SEO", "Answer engine optimization", "Mortgage industry software"],
   makesOffer: undefined as unknown,

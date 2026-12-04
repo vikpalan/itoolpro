@@ -6,6 +6,7 @@ export const SITE = {
   description:
     "iToolPro designs, builds and secures custom AI agents, AI applications, enterprise software, mobile apps and search-optimised websites for mortgage, real estate and enterprise teams across Canada.",
   booking: "https://calendly.com/itoolpro/15min",
+  linkedin: "https://www.linkedin.com/in/vikpalan/",
   foundedNote: "20 years serving the Canadian mortgage industry",
 };
 export const abs = (path: string) => `${SITE.url}${path}`;
