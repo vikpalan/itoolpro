@@ -18,6 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: abs("/blog"), lastModified: latest, changeFrequency: "weekly", priority: 0.8 },
     ...b.map((x) => ({ url: abs(`/blog/${x.slug}`), lastModified: x.updatedAt || x.publishedAt, changeFrequency: "monthly" as const, priority: 0.6 })),
     { url: abs("/about"), changeFrequency: "yearly", priority: 0.5 },
+    { url: abs("/approach"), changeFrequency: "monthly", priority: 0.7 },
     { url: abs("/contact"), changeFrequency: "yearly", priority: 0.5 },
     { url: abs("/privacy-policy"), changeFrequency: "yearly", priority: 0.2 },
     { url: abs("/terms-and-conditions"), changeFrequency: "yearly", priority: 0.2 },

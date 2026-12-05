@@ -97,7 +97,7 @@ export default async function Home() {
               </div>
             ))}
           </div>
-          <div className="min-w-0 flex-[1_1_400px]"><Orbit /></div>
+          <div className="min-w-0 flex-[1_1_400px]"><Orbit /><p className="mt-8 text-center text-[17px]"><Link href="/approach" className="font-semibold text-[#8fb0ff] hover:underline">Read our frameworks: the approval line, calculator tests and agent security checklist →</Link></p></div>
         </div>
       </section>
 
